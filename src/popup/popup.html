@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SpecSnap</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="brand">
+          <span class="logo-dot"></span>
+          <h1>SpecSnap</h1>
+        </div>
+        <span id="plan-badge" class="badge">FREE</span>
+      </header>
+
+      <p class="subtitle">
+        Click any webpage element to copy CSS or generate a ticket-ready Markdown spec.
+      </p>
+
+      <button id="toggle-btn" class="btn primary full">
+        Inspect Current Page <span class="kbd">Alt+Shift+S</span>
+      </button>
+      <div id="toggle-error" class="msg error"></div>
+
+      <section class="card">
+        <label class="label">Ticket Markdown Template</label>
+        <div class="tpl-group" id="tpl-group">
+          <button class="tpl-btn" data-tpl="github">GitHub</button>
+          <button class="tpl-btn" data-tpl="linear">Linear</button>
+          <button class="tpl-btn" data-tpl="jira">Jira</button>
+        </div>
+      </section>
+
+      <section class="card" id="pro-section">
+        <div id="free-view">
+          <div class="pro-title">Upgrade to Pro — <span id="price-label">$15 one-time</span></div>
+          <ul class="perks">
+            <li>One-click GitHub, Linear &amp; Jira Markdown specs</li>
+            <li>A/B two-element style diff tables</li>
+            <li>Lifetime updates · No subscription</li>
+          </ul>
+          <a id="buy-link" class="btn accent full" href="#" target="_blank" rel="noopener noreferrer">
+            Get Pro License Key
+          </a>
+          <div class="license-form">
+            <input
+              id="license-input"
+              type="text"
+              placeholder="Paste Gumroad license key..."
+              autocomplete="off"
+            />
+            <button id="activate-btn" class="btn">Activate</button>
+          </div>
+          <div id="license-msg" class="msg"></div>
+        </div>
+
+        <div id="pro-view" class="hidden">
+          <div class="pro-active">Pro License Active</div>
+          <div id="license-meta" class="meta"></div>
+          <button id="deactivate-btn" class="link-btn">Remove license from this browser</button>
+        </div>
+      </section>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

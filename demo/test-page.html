@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SpecSnap Local Test Page — Pricing UI</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: #f8fafc;
+        color: #0f172a;
+        padding: 48px 24px;
+      }
+      .wrap {
+        max-width: 820px;
+        margin: 0 auto;
+      }
+      .hero-title {
+        font-size: 36px;
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        margin: 0 0 12px;
+      }
+      .hero-sub {
+        font-size: 16px;
+        line-height: 1.6;
+        color: #475569;
+        margin: 0 0 32px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+      .pricing-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 28px;
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+      }
+      .pricing-card.featured {
+        border: 2px solid #4f46e5;
+      }
+      .plan-name {
+        font-size: 18px;
+        font-weight: 700;
+        margin: 0 0 8px;
+      }
+      .plan-price {
+        font-size: 32px;
+        font-weight: 800;
+        margin: 0 0 16px;
+      }
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 20px;
+        border-radius: 10px;
+        border: none;
+        background: #4f46e5;
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 18px;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        background: #f1f5f9;
+        color: #0f172a;
+        font-size: 15px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .hint {
+        margin-top: 28px;
+        padding: 14px 18px;
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-radius: 10px;
+        font-size: 13px;
+        color: #1e3a8a;
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1 class="hero-title">Simple pricing for design &amp; QA teams</h1>
+      <p class="hero-sub">
+        Use this local page to test SpecSnap: inspect any element, copy CSS, or compare the Primary vs Secondary button.
+      </p>
+
+      <div class="cards">
+        <div class="pricing-card">
+          <h2 class="plan-name">Starter</h2>
+          <div class="plan-price">$0</div>
+          <button id="starter-cta" class="btn-secondary">Start Free</button>
+        </div>
+
+        <div class="pricing-card featured">
+          <h2 class="plan-name">Pro Lifetime</h2>
+          <div class="plan-price">$15</div>
+          <button id="pro-cta" class="btn-primary">Unlock Pro Now</button>
+        </div>
+      </div>
+
+      <div class="hint">
+        <strong>Test Checklist:</strong>
+        1) Press <code>Alt+Shift+S</code> (or click SpecSnap icon) →
+        2) Click <code>Unlock Pro Now</code> to test Free CSS copy →
+        3) After activating a Gumroad license key, test <strong>Copy Ticket MD</strong> and <strong>Compare A/B</strong> between <code>Start Free</code> and <code>Unlock Pro Now</code>.
+      </div>
+    </div>
+  </body>
+</html>

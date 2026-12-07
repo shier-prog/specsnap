@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SpecSnap — Click Any Element, Copy Ticket-Ready CSS Specs</title>
+    <meta
+      name="description"
+      content="Chrome extension for frontend engineers, designers, and QA teams. Inspect CSS and generate GitHub, Linear, and Jira Markdown style specs or A/B style diffs in one click."
+    />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: #0f172a;
+        color: #f8fafc;
+        line-height: 1.6;
+      }
+      .wrap { max-width: 920px; margin: 0 auto; padding: 56px 24px 80px; }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 64px;
+      }
+      .logo { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
+      .logo span { color: #38bdf8; }
+      nav a { color: #94a3b8; text-decoration: none; font-size: 14px; margin-left: 20px; }
+      nav a:hover { color: #f8fafc; }
+      .badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        background: rgba(79, 70, 229, 0.22);
+        color: #a5b4fc;
+        border: 1px solid rgba(129, 140, 248, 0.35);
+        margin-bottom: 18px;
+      }
+      h1 {
+        font-size: clamp(32px, 5vw, 48px);
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.03em;
+        margin-bottom: 18px;
+      }
+      .lead {
+        font-size: 18px;
+        color: #94a3b8;
+        max-width: 680px;
+        margin-bottom: 32px;
+      }
+      .cta-row { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 56px; }
+      .btn {
+        display: inline-block;
+        padding: 12px 22px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 15px;
+        text-decoration: none;
+      }
+      .btn.primary { background: #4f46e5; color: #ffffff; }
+      .btn.primary:hover { background: #4338ca; }
+      .btn.secondary {
+        background: #1e293b;
+        color: #e2e8f0;
+        border: 1px solid rgba(148, 163, 184, 0.25);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 56px;
+      }
+      .card {
+        background: #1e293b;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        border-radius: 14px;
+        padding: 24px;
+      }
+      .card h3 { font-size: 16px; margin-bottom: 8px; }
+      .card p { font-size: 14px; color: #94a3b8; }
+      .pricing {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+        margin-bottom: 56px;
+      }
+      .price-card {
+        background: #1e293b;
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 16px;
+        padding: 28px;
+      }
+      .price-card.pro { border-color: #6366f1; }
+      .price { font-size: 36px; font-weight: 800; margin: 10px 0 14px; }
+      .price small { font-size: 14px; font-weight: 500; color: #94a3b8; }
+      ul { margin-left: 18px; color: #cbd5e1; font-size: 14px; }
+      li { margin-bottom: 8px; }
+      footer {
+        border-top: 1px solid rgba(148, 163, 184, 0.15);
+        padding-top: 24px;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        color: #64748b;
+        font-size: 13px;
+      }
+      footer a { color: #94a3b8; text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <nav>
+        <div class="logo">Spec<span>Snap</span></div>
+        <div>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="./privacy.html">Privacy</a>
+        </div>
+      </nav>
+
+      <div class="badge">Chrome Extension · Zero Subscription</div>
+      <h1>Click any webpage element.<br />Paste a clean CSS spec into your ticket.</h1>
+      <p class="lead">
+        Stop taking messy DevTools screenshots to report a font size, color, or padding mismatch.
+        SpecSnap turns any live element into a structured Markdown spec or A/B style diff for
+        GitHub Issues, Linear, and Jira.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn primary" href="#pricing">Get SpecSnap Pro — $15</a>
+        <a class="btn secondary" href="#features">See How It Works</a>
+      </div>
+
+      <section id="features" class="grid">
+        <div class="card">
+          <h3>Instant CSS Inspection</h3>
+          <p>
+            Press Alt+Shift+S to highlight any element, view exact bounding box dimensions, and copy
+            curated typography, spacing, border, and HEX color styles.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Ticket-Ready Markdown</h3>
+          <p>
+            One click generates a clean spec table with page URL, viewport size, DPR, selector, and
+            computed styles formatted for GitHub, Linear, or Jira.
+          </p>
+        </div>
+        <div class="card">
+          <h3>A/B Two-Element Diff</h3>
+          <p>
+            Pin Element A, click Element B, and immediately copy a Markdown diff showing only the
+            visual properties that differ.
+          </p>
+        </div>
+      </section>
+
+      <section id="pricing" class="pricing">
+        <div class="price-card">
+          <h3>Free</h3>
+          <div class="price">$0 <small>forever</small></div>
+          <ul>
+            <li>Hover element inspector &amp; dimensions</li>
+            <li>Curated computed CSS snippet copy</li>
+            <li>100% local in-browser · zero tracking</li>
+          </ul>
+        </div>
+        <div class="price-card pro">
+          <h3>Pro Lifetime</h3>
+          <div class="price">$15 <small>one-time payment</small></div>
+          <ul>
+            <li>GitHub, Linear &amp; Jira Markdown ticket specs</li>
+            <li>A/B two-element visual style diff tables</li>
+            <li>Instant license key activation · lifetime updates</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer>
+        <span>© 2026 SpecSnap. Built for frontend, design, and QA teams.</span>
+        <div>
+          <a href="./privacy.html">Privacy Policy</a>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
