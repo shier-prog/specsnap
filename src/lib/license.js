@@ -1,19 +1,24 @@
 /**
- * Reusable Gumroad License Key Verifier for Chrome Extensions (Zero Backend Required).
+ * Reusable Creem License Key Verifier for Chrome Extensions.
  *
- * Setup:
- * 1. Create a Gumroad product with "Generate a unique license key per sale" enabled.
- * 2. Replace `productId` and `checkoutUrl` below with your real Gumroad values.
+ * Security design:
+ * Creem's /v1/licenses/activate API requires your secret `x-api-key`.
+ * Never ship your Creem API key inside a Chrome extension!
+ * Instead, deploy `worker/creem-license-proxy.js` on Cloudflare Workers (free tier: 100k req/day)
+ * and set `verifyEndpoint` below to your Worker URL.
  */
 
-export const GUMROAD_CONFIG = {
-  // Replace with your Gumroad Product ID (from Gumroad product settings -> Share / API)
-  productId: "YOUR_GUMROAD_PRODUCT_ID",
-  // Replace with your public Gumroad checkout URL
-  checkoutUrl: "https://gumroad.com/l/specsnap-pro",
+export const LICENSE_CONFIG = {
+  provider: "creem",
+  productId: "prod_3MrCQU7ZgjCAOlXFvCflSC",
+  checkoutUrl: "https://www.creem.io/product/prod_3MrCQU7ZgjCAOlXFvCflSC",
   priceLabel: "$15 one-time",
-  verifyEndpoint: "https://api.gumroad.com/v2/licenses/verify"
+  // Replace with your deployed Cloudflare Worker URL (see worker/creem-license-proxy.js)
+  verifyEndpoint: "https://specsnap-license.YOUR_SUBDOMAIN.workers.dev/activate"
 };
+
+// Backwards-compatible alias for templates/scripts
+export const GUMROAD_CONFIG = LICENSE_CONFIG;
 
 export const STORAGE_KEYS = {
   license: "specsnap_pro_license",
@@ -21,58 +26,47 @@ export const STORAGE_KEYS = {
 };
 
 /**
- * Verify a Gumroad license key directly against Gumroad's public Licenses API.
+ * Activate & verify a Creem license key via your Cloudflare Worker proxy.
  * @param {string} licenseKey
  * @param {typeof fetch} [fetchImpl]
  * @param {object} [config]
  */
-export async function verifyGumroadLicense(
+export async function verifyLicenseKey(
   licenseKey,
   fetchImpl = globalThis.fetch,
-  config = GUMROAD_CONFIG
+  config = LICENSE_CONFIG
 ) {
   const cleanedKey = String(licenseKey || "").trim();
   if (!cleanedKey) {
     return { ok: false, error: "Please enter a valid license key." };
   }
 
-  if (!config.productId || config.productId === "YOUR_GUMROAD_PRODUCT_ID") {
+  if (!config.verifyEndpoint || config.verifyEndpoint.includes("YOUR_SUBDOMAIN")) {
     return {
       ok: false,
       error:
-        "Gumroad productId is not configured yet. Update GUMROAD_CONFIG.productId in src/lib/license.js."
+        "License verifier endpoint is not configured yet. Deploy worker/creem-license-proxy.js and set LICENSE_CONFIG.verifyEndpoint."
     };
   }
 
   try {
-    const body = new URLSearchParams({
-      product_id: config.productId,
-      license_key: cleanedKey,
-      increment_uses_count: "false"
-    });
-
     const res = await fetchImpl(config.verifyEndpoint, {
       method: "POST",
       headers: {
-        "Content-Type": "application/x-www-form-urlencoded"
+        "Content-Type": "application/json"
       },
-      body: body.toString()
+      body: JSON.stringify({
+        key: cleanedKey,
+        instance_name: "SpecSnap Chrome Extension"
+      })
     });
 
     const data = await res.json();
 
-    if (!res.ok || !data.success) {
+    if (!res.ok || !data.ok) {
       return {
         ok: false,
-        error: data.message || "Invalid license key. Please double-check your Gumroad email."
-      };
-    }
-
-    const purchase = data.purchase || {};
-    if (purchase.refunded || purchase.chargebacked) {
-      return {
-        ok: false,
-        error: "This license key has been refunded and is no longer active."
+        error: data.error || "Invalid or inactive license key. Please double-check your Creem receipt."
       };
     }
 
@@ -80,7 +74,8 @@ export async function verifyGumroadLicense(
       ok: true,
       license: {
         key: cleanedKey,
-        email: purchase.email || "",
+        instanceId: data.instanceId || "",
+        status: data.status || "active",
         verifiedAt: new Date().toISOString(),
         isPro: true
       }
@@ -92,3 +87,5 @@ export async function verifyGumroadLicense(
     };
   }
 }
+
+export const verifyGumroadLicense = verifyLicenseKey;

@@ -21,7 +21,7 @@ function renderState(state) {
   });
 
   priceLabel.textContent = state.priceLabel || "$15 one-time";
-  buyLink.href = state.checkoutUrl || "https://gumroad.com/l/specsnap-pro";
+  buyLink.href = state.checkoutUrl || "https://www.creem.io/product/prod_3MrCQU7ZgjCAOlXFvCflSC";
 
   if (state.isPro && state.license) {
     freeView.classList.add("hidden");
@@ -66,7 +66,7 @@ tplButtons.forEach((btn) => {
 activateBtn.addEventListener("click", async () => {
   const key = licenseInput.value.trim();
   licenseMsg.className = "msg";
-  licenseMsg.textContent = "Verifying with Gumroad...";
+  licenseMsg.textContent = "Verifying license key...";
   activateBtn.disabled = true;
 
   const res = await chrome.runtime.sendMessage({

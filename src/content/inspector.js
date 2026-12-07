@@ -22,7 +22,7 @@
   let appState = {
     isPro: false,
     template: "github",
-    checkoutUrl: "https://gumroad.com/l/specsnap-pro",
+    checkoutUrl: "https://www.creem.io/product/prod_3MrCQU7ZgjCAOlXFvCflSC",
     priceLabel: "$15 one-time"
   };
 
@@ -431,7 +431,7 @@
       <div class="ss-upsell">
         <strong>${escapeHtml(reason)}</strong><br/>
         Unlock lifetime Pro (${escapeHtml(appState.priceLabel)}) via
-        <a href="${escapeHtml(appState.checkoutUrl)}" target="_blank" rel="noopener noreferrer">Gumroad</a>,
+        <a href="${escapeHtml(appState.checkoutUrl)}" target="_blank" rel="noopener noreferrer">Checkout</a>,
         then paste your License Key in the SpecSnap toolbar popup.
       </div>
     `;

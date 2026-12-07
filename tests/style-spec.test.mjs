@@ -8,7 +8,7 @@ import {
   diffElementSpecs,
   formatDiffMarkdown
 } from "../src/lib/style-spec.js";
-import { verifyGumroadLicense } from "../src/lib/license.js";
+import { verifyLicenseKey } from "../src/lib/license.js";
 
 const sampleSpecA = {
   tag: "button",
@@ -102,8 +102,8 @@ test("diffElementSpecs and formatDiffMarkdown capture only changed properties", 
   assert.match(md, /#E2E8F0/);
 });
 
-test("verifyGumroadLicense handles valid, refunded, and unconfigured states", async () => {
-  const unconfigured = await verifyGumroadLicense("KEY-123", async () => {
+test("verifyLicenseKey handles valid, invalid, and unconfigured states", async () => {
+  const unconfigured = await verifyLicenseKey("KEY-123", async () => {
     throw new Error("should not fetch");
   });
   assert.equal(unconfigured.ok, false);
@@ -111,30 +111,29 @@ test("verifyGumroadLicense handles valid, refunded, and unconfigured states", as
   const mockValidFetch = async () => ({
     ok: true,
     json: async () => ({
-      success: true,
-      purchase: { email: "dev@example.com", refunded: false, chargebacked: false }
+      ok: true,
+      status: "active",
+      instanceId: "inst_123"
     })
   });
 
-  const valid = await verifyGumroadLicense("KEY-VALID", mockValidFetch, {
-    productId: "prod_123",
-    verifyEndpoint: "https://api.gumroad.com/v2/licenses/verify"
+  const valid = await verifyLicenseKey("crm_key_valid", mockValidFetch, {
+    verifyEndpoint: "https://specsnap-license.example.workers.dev/activate"
   });
   assert.equal(valid.ok, true);
   assert.equal(valid.license.isPro, true);
-  assert.equal(valid.license.email, "dev@example.com");
+  assert.equal(valid.license.instanceId, "inst_123");
 
-  const mockRefundedFetch = async () => ({
-    ok: true,
+  const mockInvalidFetch = async () => ({
+    ok: false,
     json: async () => ({
-      success: true,
-      purchase: { email: "dev@example.com", refunded: true }
+      ok: false,
+      error: "License key is invalid or inactive."
     })
   });
 
-  const refunded = await verifyGumroadLicense("KEY-REFUND", mockRefundedFetch, {
-    productId: "prod_123",
-    verifyEndpoint: "https://api.gumroad.com/v2/licenses/verify"
+  const invalid = await verifyLicenseKey("crm_key_bad", mockInvalidFetch, {
+    verifyEndpoint: "https://specsnap-license.example.workers.dev/activate"
   });
-  assert.equal(refunded.ok, false);
+  assert.equal(invalid.ok, false);
 });
