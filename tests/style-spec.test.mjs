@@ -102,11 +102,11 @@ test("diffElementSpecs and formatDiffMarkdown capture only changed properties", 
   assert.match(md, /#E2E8F0/);
 });
 
-test("verifyLicenseKey handles valid, invalid, and unconfigured states", async () => {
-  const unconfigured = await verifyLicenseKey("KEY-123", async () => {
+test("verifyLicenseKey handles valid, invalid, and empty states", async () => {
+  const empty = await verifyLicenseKey("   ", async () => {
     throw new Error("should not fetch");
   });
-  assert.equal(unconfigured.ok, false);
+  assert.equal(empty.ok, false);
 
   const mockValidFetch = async () => ({
     ok: true,

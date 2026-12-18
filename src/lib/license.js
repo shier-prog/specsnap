@@ -14,7 +14,7 @@ export const LICENSE_CONFIG = {
   checkoutUrl: "https://www.creem.io/product/prod_3MrCQU7ZgjCAOlXFvCflSC",
   priceLabel: "$15 one-time",
   // Replace with your deployed Cloudflare Worker URL (see worker/creem-license-proxy.js)
-  verifyEndpoint: "https://specsnap-license.YOUR_SUBDOMAIN.workers.dev/activate"
+  verifyEndpoint: "https://specsnap-license.wxy20010204.workers.dev/activate"
 };
 
 // Backwards-compatible alias for templates/scripts

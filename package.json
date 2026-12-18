@@ -1,6 +1,6 @@
 {
   "name": "specsnap-extension",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "SpecSnap Chrome Extension — Click any element to generate a ticket-ready CSS Markdown spec or A/B diff.",
