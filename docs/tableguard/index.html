@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TableGuard — Export Web Tables to Unlimited CSV &amp; Safe Excel (.xlsx)</title>
+    <meta
+      name="description"
+      content="Chrome extension for e-commerce ops, finance, and analysts. Unlimited-row CSV export for free, plus report schema drift validation and safe Excel (.xlsx) preserving leading zeros."
+    />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: #0f172a;
+        color: #f8fafc;
+        line-height: 1.6;
+      }
+      .wrap { max-width: 920px; margin: 0 auto; padding: 56px 24px 80px; }
+      nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 64px; }
+      .logo { font-weight: 800; font-size: 20px; }
+      .logo span { color: #34d399; }
+      nav a { color: #94a3b8; text-decoration: none; font-size: 14px; margin-left: 20px; }
+      nav a:hover { color: #f8fafc; }
+      .badge {
+        display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+        background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.35);
+        margin-bottom: 18px;
+      }
+      h1 { font-size: clamp(32px, 5vw, 46px); font-weight: 800; line-height: 1.15; margin-bottom: 18px; }
+      .lead { font-size: 18px; color: #94a3b8; max-width: 700px; margin-bottom: 32px; }
+      .cta-row { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 56px; }
+      .btn { display: inline-block; padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; }
+      .btn.primary { background: #0d9488; color: #ffffff; }
+      .btn.secondary { background: #1e293b; color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.25); }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 56px; }
+      .card { background: #1e293b; border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 14px; padding: 24px; }
+      .card h3 { font-size: 16px; margin-bottom: 8px; }
+      .card p { font-size: 14px; color: #94a3b8; }
+      .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 56px; }
+      .price-card { background: #1e293b; border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 16px; padding: 28px; }
+      .price-card.pro { border-color: #14b8a6; }
+      .price { font-size: 36px; font-weight: 800; margin: 10px 0 14px; }
+      .price small { font-size: 14px; font-weight: 500; color: #94a3b8; }
+      ul { margin-left: 18px; color: #cbd5e1; font-size: 14px; }
+      li { margin-bottom: 8px; }
+      footer { border-top: 1px solid rgba(148, 163, 184, 0.15); padding-top: 24px; display: flex; justify-content: space-between; color: #64748b; font-size: 13px; }
+      footer a { color: #94a3b8; text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <nav>
+        <div class="logo">Table<span>Guard</span></div>
+        <div>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="./privacy.html">Privacy</a>
+        </div>
+      </nav>
+
+      <div class="badge">Chrome Extension · No Subscription</div>
+      <h1>Export web tables without silent bugs or corrupted Order IDs.</h1>
+      <p class="lead">
+        Built for e-commerce ops, finance assistants, and analysts who export the same web reports every week.
+        Get unlimited CSV exports for free — and catch column changes or leading-zero corruption before it breaks your spreadsheet.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn primary" href="https://www.creem.io/product/prod_5viEp2UNuLou2v8tDkRbxJ" target="_blank" rel="noopener noreferrer">Get TableGuard Pro — $19</a>
+        <a class="btn secondary" href="#features">See Features</a>
+      </div>
+
+      <section id="features" class="grid">
+        <div class="card">
+          <h3>Unlimited CSV + Honest Row Counts</h3>
+          <p>No artificial 250-row limit. TableGuard shows the exact exported row count and warns when a scrollable/virtualized table may only have partial rows rendered.</p>
+        </div>
+        <div class="card">
+          <h3>Schema Drift Validation</h3>
+          <p>Save your recurring report's expected columns as a template. Next week, TableGuard immediately flags missing required columns, renamed headers, or order changes.</p>
+        </div>
+        <div class="card">
+          <h3>Safe Excel (.xlsx) Export</h3>
+          <p>Automatically preserves leading zeros and 16+ digit Order IDs, SKUs, ZIP codes, and tracking numbers as text so Excel never turns them into scientific notation.</p>
+        </div>
+      </section>
+
+      <section id="pricing" class="pricing">
+        <div class="price-card">
+          <h3>Free</h3>
+          <div class="price">$0 <small>forever</small></div>
+          <ul>
+            <li>Unlimited-row CSV export (UTF-8 with BOM)</li>
+            <li>Merged cell (colspan/rowspan) handling</li>
+            <li>Virtualized/partial table completeness warning</li>
+          </ul>
+        </div>
+        <div class="price-card pro">
+          <h3>Pro Lifetime</h3>
+          <div class="price">$19 <small>one-time payment</small></div>
+          <ul>
+            <li>Save recurring report templates per website</li>
+            <li>Missing/renamed column schema drift alerts</li>
+            <li>Safe Excel (.xlsx) preserving leading zeros &amp; Order IDs</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer>
+        <span>© 2026 TableGuard. 100% local in-browser processing.</span>
+        <a href="./privacy.html">Privacy Policy</a>
+      </footer>
+    </div>
+  </body>
+</html>
